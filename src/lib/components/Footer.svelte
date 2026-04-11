@@ -1,3 +1,5 @@
+<svelte:document onload={() => {showFooter = false}}></svelte:document>
+
 <script>
 	import { slide } from 'svelte/transition';
 
@@ -57,6 +59,9 @@
 					if (e?.target === e?.currentTarget && e.key === 'Enter') {
 						showFooter = false;
 					}
+				}}
+				onload={() => {
+					showFooter = false
 				}}
 			>
 				<svg
