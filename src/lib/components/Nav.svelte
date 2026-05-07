@@ -40,6 +40,7 @@
 	{#if menuOpen}
 	<ul class="menu" id="menu" data-status="closed" transition:slide={{axis: "x", duration: 500}}>
 		<NavButton link="/" text="Home" />
+		<NavButton link="/blog" text="blog" />
 		<NavButton link="/contact" text="Contact" />
 		<NavButton link="/workshops" text="Workshops" />
 		<div role="button" class="close {menuOpen ? "" : "hidden"}" id="close" onclick={closeMenu}
