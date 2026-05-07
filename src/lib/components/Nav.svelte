@@ -11,10 +11,10 @@
 </script>
 
 <nav aria-label="navigation">
-	<div role="button" class="hamburger {menuOpen ? "hidden" : ""}" id="hamburger"   onclick={showMenu} onkeydown={(e) => {
+  <div role="button" class="hamburger {menuOpen ? "hidden" : ""}" id="hamburger"   onclick={showMenu} onkeydown={(e) => {
 		if (e.target === e.currentTarget) {
 			showMenu
-		} 
+		}
 	}} tabindex="0">
 	  <svg
 	    xmlns="http://www.w3.org/2000/svg"
