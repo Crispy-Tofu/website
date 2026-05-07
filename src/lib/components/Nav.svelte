@@ -38,34 +38,34 @@
 	</div>
 
 	{#if menuOpen}
-	<ul class="menu" id="menu" data-status="closed" transition:slide={{axis: "x", duration: 500}}>
-	  <NavButton link="/" text="Home" />
-	  <NavButton link="/blog" text="blog" />
-	  <NavButton link="/contact" text="Contact" />
-	  <NavButton link="/workshops" text="Workshops" />
-	  <div role="button" class="close {menuOpen ? "" : "hidden"}" id="close" onclick={closeMenu}
-	       onkeydown={(e) => {
-	    if (e.target === e.currentTarget) {
-	    closeMenu
-	    } 
-	    }} tabindex="0">
-	    <svg
-	      xmlns="http://www.w3.org/2000/svg"
-	      width="24"
-	      height="24"
-	      viewBox="0 0 24 24"
-	      class="close-svg"
-	      ><path
-		 fill="none"
-		 stroke="currentColor"
-		 stroke-linecap="round"
-		 stroke-width="2"
-		 d="M6 18L18 6m0 12L6 6"
-		 ></path></svg
-			   >
-	  </div>
-	</ul>
-	{/if}
+  <ul class="menu" id="menu" data-status="closed" transition:slide={{axis: "x", duration: 500}}>
+    <NavButton link="/" text="Home" />
+    <NavButton link="/blog" text="blog" />
+    <NavButton link="/contact" text="Contact" />
+    <NavButton link="/workshops" text="Workshops" />
+    <div role="button" class="close {menuOpen ? "" : "hidden"}" id="close" onclick={closeMenu}
+	 onkeydown={(e) => {
+      if (e.target === e.currentTarget) {
+      closeMenu
+      } 
+      }} tabindex="0">
+      <svg
+	xmlns="http://www.w3.org/2000/svg"
+	width="24"
+	height="24"
+	viewBox="0 0 24 24"
+	class="close-svg"
+	><path
+	   fill="none"
+	   stroke="currentColor"
+	   stroke-linecap="round"
+	   stroke-width="2"
+	   d="M6 18L18 6m0 12L6 6"
+	   ></path></svg
+		     >
+    </div>
+  </ul>
+  {/if}
 </nav>
 
 <style lang="scss">
