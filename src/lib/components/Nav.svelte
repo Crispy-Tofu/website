@@ -1,13 +1,13 @@
 <script lang="ts">
-	import {slide, fade} from 'svelte/transition'
-	import NavButton from '$lib/components/NavButton.svelte';
-	let menuOpen: boolean = $state(true);
-	function showMenu() {
-		 menuOpen = true
-	}
-	function closeMenu() {
-		 menuOpen = false
-	}
+  import {slide, fade} from 'svelte/transition'
+  import NavButton from '$lib/components/NavButton.svelte';
+  let menuOpen: boolean = $state(true);
+  function showMenu() {
+  menuOpen = true
+  }
+  function closeMenu() {
+  menuOpen = false
+  }
 </script>
 
 <nav aria-label="navigation">
