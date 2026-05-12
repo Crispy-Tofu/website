@@ -1,7 +1,7 @@
 <svelte:head><title>Sol Electronics</title></svelte:head>
 
 <script lang="ts">
-	import Button from '$lib/components/Button.svelte';
+  import Button from '$lib/components/Button.svelte';
 	import InfoButton from '$lib/components/InfoButton.svelte';
 	import '../scss/global.scss';
 	import themes from '$lib/info.js'
