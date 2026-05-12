@@ -2,10 +2,9 @@
 
 <script lang="ts">
   import Button from '$lib/components/Button.svelte';
-	import InfoButton from '$lib/components/InfoButton.svelte';
-	import '../scss/global.scss';
-	import themes from '$lib/info.js'
-
+  import InfoButton from '$lib/components/InfoButton.svelte';
+  import '../scss/global.scss';
+  import themes from '$lib/info.js'
 </script>
 
 
