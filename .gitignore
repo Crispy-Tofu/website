@@ -28,3 +28,6 @@ src/lib/paraglide
 
 # Cache
 project.inlang/cache/plugins/*
+/opencode.json
+/.dir-locals.el
+/AGENTS.md

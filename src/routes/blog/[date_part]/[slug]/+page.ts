@@ -1,23 +1,32 @@
-import { error } from '@sveltejs/kit'
-import type { Post } from '$lib/types'
-
+import { error } from '@sveltejs/kit';
+import type { Post } from '$lib/types';
 
 export async function load({ params }) {
-    try {
-        // TODO
-        const date_part = params.date_part;
-	const post = await import(`../../../../posts/${date_part}.md`);
+	try {
+		const date_part = params.date_part;
+		const post: Post = await import(`../../../../posts/${date_part}.md`);
 
-        // const response = await fetch('/api/posts')
-        // const posts: Post[] = await response.json()
-	// const post = posts.find((post) => post.slug === params.slug);
-        // console.log(post);
+		if (!post) {
+			throw new Error(`Post ${date_part} does not exist`);
+		}
 
-	return {
-	    content: post.default,
-	    meta: post.metadata,
+		if (!post.metadata) {
+			throw new Error(`Post ${date_part} has no metadata`);
+		}
+
+		// Validate the slug matches
+		if (post.metadata.slug !== params.slug) {
+			throw new Error(
+				`Slug mismatch: expected ${params.slug}, got ${post.metadata.slug}`
+			);
+		}
+
+		return {
+			content: post.default,
+			meta: post.metadata
+		};
+	} catch (e) {
+		console.error(`Failed to load blog post for ${date_part}:`, e);
+		error(404, `Could not find blog post: ${params.date_part}`);
 	}
-    } catch (e) {
-	// error(404, `Could not find ${params.date_part}`)
-    }
 }
