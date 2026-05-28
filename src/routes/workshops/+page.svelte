@@ -6,21 +6,20 @@
 
 <h1>{title}</h1>
 <div class="wrapper">
-	<section>
-		<h2>Soldeerworkshop</h2>
-		<div class="flow text-container">
-
-		<p>
-			Tijdens de drie uur durende soldeerworkshop, bouwen we samen een kleine audioversterker. We
-			beginnen met de basis van de soldeertechniek en veiligheid. Daarna bouw je de versterker zelf
-			helemaal af met de kennis die je opgedaan hebt en kun je een werkende versterker mee naar huis
-			nemen. Je krijgt dan nog een boekje mee met extra informatie over de versterker, solderen en
-			elektronicatheorie.
-		</p>
-	</div>
-	</section>
-	<section>
-		<h3>Hoe het werkt</h3>
+  <section>
+    <h2>Soldeerworkshop</h2>
+    <div class="flow text-container">
+      <p>
+	Tijdens de drie uur durende soldeerworkshop, bouwen we samen een kleine audioversterker. We
+        beginnen met de basis van de soldeertechniek en veiligheid. Daarna bouw je de versterker zelf
+	helemaal af met de kennis die je opgedaan hebt en kun je een werkende versterker mee naar huis
+	nemen. Je krijgt dan nog een boekje mee met extra informatie over de versterker, solderen en
+	elektronicatheorie.
+      </p>
+    </div>
+  </section>
+  <section>
+    <h3>Hoe het werkt</h3>
 		<div class="flow text-container">
 		<p>
 			De workshop duurt ongeveer drie uur. Mocht je wat extra tijd nodig hebben, dan is er altijd
