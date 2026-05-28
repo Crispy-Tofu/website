@@ -19,6 +19,7 @@
 		max-width: 60ch;
 		margin: 2rem auto;
 		padding: 1rem;
+		color: var(--theme-clr-text);
 	}
 
 	h1 {
@@ -29,7 +30,12 @@
 		margin-top: 1rem;
 		font-family: monospace;
 		white-space: pre-wrap;
-		background: var(--bg-surface-3, #f5f5f5);
+		background: var(--theme-clr-background, #f5f5f5);
+		color: var(--theme-clr-text);
 		padding: 0.5rem;
+	}
+
+	pre {
+		color: inherit;
 	}
 </style>

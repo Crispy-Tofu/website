@@ -40,9 +40,28 @@
 </article>
 
 <style>
+	article {
+		width: min(60rem, 90%);
+		margin-inline: auto;
+	}
+
+	.tags {
+		display: flex;
+		gap: 1em;
+		flex-wrap: wrap;
+	}
+
+	.tags a {
+		font-family: serif;
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: calc($size-1 / 1.5);
+	}
+
 	.render-error {
 		padding: 1rem;
-		background: var(--bg-surface-3, #f5f5f5);
+		background: var(--theme-clr-error-bg, hsl(273, 15%, 18%));
+		color: var(--theme-clr-text);
 		border-left: 4px solid var(--color-error, #c0392b);
 		margin: 1rem 0;
 	}
@@ -51,5 +70,10 @@
 		margin-top: 0.5rem;
 		font-family: monospace;
 		white-space: pre-wrap;
+		color: inherit;
+	}
+
+	pre {
+		color: inherit;
 	}
 </style>
