@@ -105,10 +105,14 @@ h6 {
   font-family: Dutch, system-ui, serif;
 }
 
+h3 {
+  padding-top: $size-4;
+}
+
 p,
 li {
   text-wrap: pretty;
-  max-width: 65ch;
+  max-width: 70ch;
   margin-inline: auto;
   font-family: serif;
 
@@ -138,7 +142,7 @@ main {
 }
 
 section {
-  margin-block: clamp(1.5rem, 7.5vh, 3rem)
+  margin-block: clamp(2rem, 7.5vh, 3rem)
 }
 
 .text-container {
