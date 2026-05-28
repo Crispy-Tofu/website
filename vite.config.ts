@@ -1,12 +1,13 @@
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+let allowed_hosts = [];
 
 if (process.env.NODE_ENV === 'development'){
-   let allowed_hosts = [".solelectronics.nl"];
+   allowed_hosts = [".solelectronics.nl"];
 }
 else {
-   let allowed_hosts = ["solelectronics.nl"];
+   allowed_hosts = ["solelectronics.nl"];
 }
 
 export default defineConfig({
