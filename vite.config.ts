@@ -4,10 +4,10 @@ import { defineConfig } from 'vite';
 let allowed_hosts = [];
 
 if (process.env.NODE_ENV === 'development'){
-   allowed_hosts = [".solelectronics.nl"];
+   allowed_hosts = [".solelectronics.nl", "localhost"];
 }
 else {
-   allowed_hosts = ["solelectronics.nl"];
+   allowed_hosts = ["solelectronics.nl", "localhost"];
 }
 
 export default defineConfig({
