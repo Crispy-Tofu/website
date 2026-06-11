@@ -1,13 +1,16 @@
 // RESET
 
 @use './abstracts' as *;
-@forward './abstracts';
+@forward './abstracts' ;
+
 
 @use './layout' as *;
-@forward './layout';
+@forward './layout/';
 
 @use './components' as *;
-@forward './components';
+@forward './components/';
+
+@use './blog' as *;
 
 @font-face {
 	font-family: 'Dutch';
