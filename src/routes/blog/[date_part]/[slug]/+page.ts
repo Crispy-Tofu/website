@@ -1,10 +1,14 @@
 import { error } from '@sveltejs/kit';
 import type { Post } from '$lib/types';
 
+const allPosts = import.meta.glob('/src/posts/*.md', { eager: true });
+
 export async function load({ params }) {
+	const date_part = params.date_part;
+
 	try {
-		const date_part = params.date_part;
-		const post: Post = await import(`../../../../posts/${date_part}.md`);
+		const postPath = `/src/posts/${date_part}.md`;
+		const post = allPosts[postPath] as Record<string, unknown>;
 
 		if (!post) {
 			throw new Error(`Post ${date_part} does not exist`);
@@ -15,15 +19,15 @@ export async function load({ params }) {
 		}
 
 		// Validate the slug matches
-		if (post.metadata.slug !== params.slug) {
+		if ((post.metadata as Post).slug !== params.slug) {
 			throw new Error(
-				`Slug mismatch: expected ${params.slug}, got ${post.metadata.slug}`
+				`Slug mismatch: expected ${params.slug}, got ${(post.metadata as Post).slug}`
 			);
 		}
 
 		return {
 			content: post.default,
-			meta: post.metadata
+			meta: post.metadata as Post
 		};
 	} catch (e) {
 		console.error(`Failed to load blog post for ${date_part}:`, e);
