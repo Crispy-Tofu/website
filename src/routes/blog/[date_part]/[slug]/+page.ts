@@ -2,8 +2,8 @@ import { error } from '@sveltejs/kit';
 import type { Post } from '$lib/types';
 
 export async function load({ params }) {
+	const date_part = params.date_part;
 	try {
-		const date_part = params.date_part;
 		const post: Post = await import(`../../../../posts/${date_part}.md`);
 
 		if (!post) {
