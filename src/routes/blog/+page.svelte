@@ -12,7 +12,8 @@
 	</section>
 {/each}
 
-<style>
+<style lang=scss>
+
 	.post .title {
 		font-family: serif;
 		color: hsl(273, 60%, 50%);
@@ -24,4 +25,6 @@
 	.post .title:hover {
 		text-decoration: underline;
 	}
+
+
 </style>

@@ -1,7 +1,7 @@
 // RESET
 
 @use './abstracts' as *;
-@forward './abstracts' ;
+@forward './abstracts';
 
 
 @use './layout' as *;
@@ -10,7 +10,9 @@
 @use './components' as *;
 @forward './components/';
 
-@use './blog' as *;
+@use './blog/' as *;
+@forward './blog/';
+
 
 @font-face {
 	font-family: 'Dutch';
@@ -105,7 +107,7 @@ h6 {
 p,
 li {
 	text-wrap: pretty;
-	max-width: 65ch;
+	max-width: 75ch;
 	margin-inline: auto;
 	font-family: serif;
 

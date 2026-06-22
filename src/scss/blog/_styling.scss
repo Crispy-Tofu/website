@@ -1,7 +1,55 @@
+@use './../abstracts/abstracts' as *;
+@use './../layout/spacing' as *;
+@use './../abstracts/colours' as *;
+@use './../abstracts/fx' as *;
 
 
 
-
-.image-blog-center {
-    block-size: $max-width;
+h3 {
+    padding-top: $spacer-medium;
+    margin-bottom: $spacer-small
 }
+
+.blog-hero-img {
+    outline: $outline-accent-small;
+	box-shadow: $box-shadow-primary-medium;
+    border-radius: $border-radius-medium;
+   
+    display: block;
+    margin: auto;
+    max-width: $max-width;
+    margin-bottom: $spacer-medium;
+
+
+    scale: .98;
+    transition: scale ease-in-out .3s .5s;
+
+
+}
+
+.blog-hero-img:hover {
+    scale: 1;
+    transition: scale ease-in-out .3s .25s;
+}
+
+.blog-img{
+    display: block;
+    margin: auto;
+    max-width: $max-width;
+    margin-bottom: $spacer-medium;
+
+    border-radius: $border-radius-medium;
+
+}
+
+
+.image-center {
+    display: block;
+    margin: auto;
+    max-width: $max-width;
+}
+
+.fraction {
+    padding-block: $spacer-medium;
+}
+
