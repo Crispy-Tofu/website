@@ -15,6 +15,9 @@
 	<header>
 		<h1>{data.meta.title}</h1>
 		<p>Published {formatDate(data.meta.date)}</p>
+		{#if data.meta.last_updated}
+			<p>Last updated {formatDate(data.meta.last_updated)}</p>
+		{/if}
 	</header>
 	<section class="tags">
 		{#each data.meta.categories as category}

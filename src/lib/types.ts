@@ -15,6 +15,7 @@ export type Post = {
 	slug: string;
 	description: string;
 	date: string;
+	last_updated?: string;
 	categories: Categories[];
 	published: boolean;
 	downloads?: DownloadEntry[];
