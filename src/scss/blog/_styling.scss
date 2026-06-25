@@ -35,8 +35,8 @@ h3 {
 .blog-img {
     display: block;
     margin: auto;
-    max-width: $max-width;
-    margin-bottom: $spacer-medium;
+    max-width: min($max-width/1.333, 30rem);
+    margin-block: $spacer-large;
 
     border-radius: $border-radius-medium;
 
