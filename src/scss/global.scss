@@ -37,8 +37,10 @@
 	:root {
 		--background-see-through: hsl(273, 99%, 99.5%);
 		background-color: white;
+		
 		color: $clr-neutral-100;
 		--theme-clr-background: white;
+		--theme-clr-background-depth: $clr-accent-100;
 		--theme-clr-text: hsl(273, 0%, 10%);
 		--theme-clr-error-bg: hsl(273, 99%, 95%);
 	}
@@ -49,6 +51,7 @@
 		--background-see-through: hsl(273, 10%, 10%);
 		color: white;
 		--theme-clr-background: hsl(273, 0%, 10%);
+		--theme-clr-background-depth: hsl(273, 7%, 10%);
 		--theme-clr-text: white;
 		--theme-clr-error-bg: hsl(273, 15%, 18%);
 	}
