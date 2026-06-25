@@ -1,0 +1,38 @@
+@use './../abstracts/abstracts' as *;
+@use './../layout/spacing' as *;
+@use './../abstracts/colours' as *;
+@use './../abstracts/fx' as *;
+
+
+.post {
+    max-width: $max-width;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &__container {
+        max-width: $max-width / 2;
+        border-radius: $border-radius-medium;
+        outline: $outline-small;
+        margin-block: 1rem;
+        
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        padding: $spacer-large;
+
+        transition: scale ease-in .2s;
+
+        &:hover {
+            scale: 1.05;
+            transition: scale ease-in .2s;
+        }
+    }
+    &__title{
+        color: $clr-neutral-900;
+    }
+
+}
+
