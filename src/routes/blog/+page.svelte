@@ -3,7 +3,6 @@
 	import * as config from '$lib/config';
 	import Bloglink from '$lib/components/Bloglink.svelte';
 	let { data } = $props();
-
 </script>
 
 	<h2>
@@ -20,8 +19,8 @@
 						<p class="post__date">{formatDate(post.date)}</p>
 						<p class="post__description">{post.description}</p>
 				</div>
-				</a>
-			</div> -->
+			</a>
+		</div> -->
 
 		<Bloglink slug = {post.slug} date = {post.date} title = {post.title} description={post.description} ></Bloglink>
 		{/if}
