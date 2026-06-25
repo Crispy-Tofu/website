@@ -1,8 +1,19 @@
 <script lang="ts">
 	import { formatDate } from '$lib/utils';
 	import * as config from '$lib/config';
+	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
 
-	let { data } = $props();
+	interface LoaderData {
+		content: unknown;
+		meta: import('$lib/types').Post;
+		translations: (import('$lib/types').Post & { _datePart: string })[];
+	}
+
+	let { data }: { data: LoaderData } = $props();
+
+	const currentLang = data.meta.lang ?? 'en';
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const Content = data.content as any;
 </script>
 
 <svelte:head>
@@ -11,14 +22,24 @@
 	<meta property="og:title" content={data.meta.title} />
 </svelte:head>
 
-<article>
+<article class="post-article">
 	<header>
 		<h1>{data.meta.title}</h1>
-		<p>Published {formatDate(data.meta.date)}</p>
+		<div class="meta-row">
+			<p>Published {formatDate(data.meta.date)}</p>
+			{#if data.meta.lang}
+				<span class="lang-indicator">[{data.meta.lang.toUpperCase()}]</span>
+			{/if}
+		</div>
 		{#if data.meta.last_updated}
 			<p>Last updated {formatDate(data.meta.last_updated)}</p>
 		{/if}
+
+		{#if data.meta.post_id && data.translations.length > 1}
+			<LanguageSwitcher postId={data.meta.post_id} {currentLang} translations={data.translations} />
+		{/if}
 	</header>
+
 	<section class="tags">
 		{#each data.meta.categories as category}
 			<span class="surface-4"><a href="/tag/{category}">&num;{category}</a></span>
@@ -27,15 +48,18 @@
 
 	<svelte:boundary onerror={(e) => console.error('Blog render error:', e)}>
 		<section class="prose">
-				<data.content />
+			<data.content />
+			<svelte:component this={Content} />
 		</section>
+
+
 
 		{#snippet failed(error, reset)}
 			<div class="render-error">
 				<p>Error rendering blog post content.</p>
 				<details>
 					<summary>Error details (for debugging)</summary>
-					<pre>{error.message}</pre>
+					<pre>{(error as Error).message}</pre>
 				</details>
 			</div>
 		{/snippet}
@@ -48,17 +72,39 @@
 		margin-inline: auto;
 	}
 
+	.post-article header {
+		position: relative;
+		text-align: center;
+	}
+
+	.meta-row {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		margin-bottom: 0.25rem;
+	}
+
+	.lang-indicator {
+		font-family: monospace;
+		font-size: 0.8rem;
+		color: var(--theme-clr-text-muted, #aaa);
+		user-select: none;
+	}
+
 	.tags {
 		display: flex;
 		gap: 1em;
 		flex-wrap: wrap;
+		justify-content: center;
 	}
 
 	.tags a {
 		font-family: serif;
 		color: inherit;
 		text-decoration: underline;
-		text-underline-offset: calc($size-1 / 1.5);
+		text-underline-offset: calc(0.25rem / 1.5);
 	}
 
 	.render-error {
