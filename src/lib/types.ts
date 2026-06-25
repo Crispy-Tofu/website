@@ -5,6 +5,7 @@ export type DownloadEntry = {
 	path: string;
 	description?: string;
 	category: string;
+	postDate?: string;
 	postSlug?: string;
 	postTitle?: string;
 };

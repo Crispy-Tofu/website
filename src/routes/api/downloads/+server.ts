@@ -20,6 +20,7 @@ async function getDownloads(): Promise<GroupedDownload[]> {
 				entries.push(
 					...metadata.downloads.map((d) => ({
 						...d,
+						postDate: metadata.date,
 						postSlug: metadata.slug,
 						postTitle: metadata.title
 					}))

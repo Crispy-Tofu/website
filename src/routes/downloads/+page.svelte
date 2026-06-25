@@ -20,9 +20,10 @@
 						{#if download.description}
 							<p class="description">{download.description}</p>
 						{/if}
-						{#if download.postSlug && download.postTitle}
+						{#if download.postDate && download.postSlug && download.postTitle}
 							<span class="blog-link">
-								from <a href="/blog/{download.postSlug}">{download.postTitle}</a>
+								from <a href="/blog/{download.postDate}/{download.postSlug}">{download.postTitle}</a
+								>
 							</span>
 						{/if}
 					</li>
@@ -93,9 +94,9 @@
 			}
 		}
 
-    a::before {
-      content: '';
-    }
+		a::before {
+			content: '';
+		}
 
 		a::after {
 			content: ' 🔗';
