@@ -9,24 +9,35 @@
 	let { data }: { data: { downloads: GroupedDownload[] } } = $props();
 </script>
 
-{#each data.downloads as group}
-	<section class="download-group">
-		<h2>{group.label}</h2>
-		<ul>
-			{#each group.downloads as download}
-				<li class="download-item">
-					<a href={download.path}>{download.label}</a>
-					{#if download.description}
-						<p class="description">{download.description}</p>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	</section>
-{/each}
+<main>
+	{#each data.downloads as group}
+		<section class="download-group">
+			<h2>{group.label}</h2>
+			<ul>
+				{#each group.downloads as download}
+					<li class="download-item">
+						<a href={download.path}>{download.label}</a>
+						{#if download.description}
+							<p class="description">{download.description}</p>
+						{/if}
+						{#if download.postSlug && download.postTitle}
+							<span class="blog-link">
+								from <a href="/blog/{download.postSlug}">{download.postTitle}</a>
+							</span>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
+</main>
 
 <style lang="scss">
 	@use '../../scss/global.scss' as *;
+
+	main {
+		margin-inline: auto;
+	}
 
 	.download-group {
 		margin-bottom: 2rem;
@@ -66,5 +77,30 @@
 		font-style: italic;
 		color: hsl(0, 0%, 40%);
 		margin: 0.15rem 0 0 2rem;
+	}
+
+	.blog-link {
+		display: block;
+		margin: 0.1rem 0 0 2rem;
+		font-size: 0.9em;
+
+		a {
+			color: hsl(273, 40%, 50%);
+			text-decoration: none;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+
+    a::before {
+      content: '';
+    }
+
+		a::after {
+			content: ' 🔗';
+			margin-right: 0.25rem;
+			font-size: 0.85em;
+		}
 	}
 </style>

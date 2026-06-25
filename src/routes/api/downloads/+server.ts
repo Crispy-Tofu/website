@@ -17,7 +17,13 @@ async function getDownloads(): Promise<GroupedDownload[]> {
 		if (file && typeof file === 'object' && 'metadata' in file) {
 			const metadata = file.metadata as Post;
 			if (metadata.downloads?.length) {
-				entries.push(...metadata.downloads);
+				entries.push(
+					...metadata.downloads.map((d) => ({
+						...d,
+						postSlug: metadata.slug,
+						postTitle: metadata.title
+					}))
+				);
 			}
 		}
 	}
