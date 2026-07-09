@@ -3,10 +3,21 @@
 
 	interface GroupedDownload {
 		label: string;
-		downloads: DownloadEntry[];
+		downloads: (DownloadEntry & { postLang?: string; hasTranslation?: boolean })[];
 	}
 
 	let { data }: { data: { downloads: GroupedDownload[] } } = $props();
+
+	function langLabel(lang: string): string {
+		switch (lang) {
+			case 'en':
+				return 'English';
+			case 'nl':
+				return 'Nederlands';
+			default:
+				return lang.toUpperCase();
+		}
+	}
 </script>
 
 <main>
@@ -22,8 +33,15 @@
 						{/if}
 						{#if download.postDate && download.postSlug && download.postTitle}
 							<span class="blog-link">
-								from <a href="/blog/{download.postDate}/{download.postSlug}">{download.postTitle}</a
+								from <a href="/blog/{download.postLang}/{download.postDate}/{download.postSlug}"
+									>{download.postTitle}</a
 								>
+								{#if download.postLang}
+									<span class="lang-badge">[{langLabel(download.postLang)}]</span>
+								{/if}
+								{#if download.hasTranslation}
+									<span class="translation-hint">(translations available)</span>
+								{/if}
 							</span>
 						{/if}
 					</li>
@@ -102,6 +120,20 @@
 			content: ' 🔗';
 			margin-right: 0.25rem;
 			font-size: 0.85em;
+		}
+
+		.lang-badge {
+			font-family: monospace;
+			font-size: 0.75rem;
+			color: var(--theme-clr-text-muted, #aaa);
+			margin-left: 0.25rem;
+		}
+
+		.translation-hint {
+			font-style: italic;
+			font-size: 0.85em;
+			color: var(--theme-clr-accent, #0f3460);
+			margin-left: 0.5rem;
 		}
 	}
 </style>
