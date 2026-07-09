@@ -18,8 +18,8 @@
 		<section class="flow">
 			<div class="text-container">
 			<h2 class="">Heb je een vraag?</h2>
-			<p class="">
-				Neem gerust contact op via email of via Whatsapp of Signal. Doordeweeks ben ik bereikbaar tussen 9u en 15u op 0648225280. Dit is altijd vrijblijvend.
+			<p>
+				Neem gerust contact op via email of via Whatsapp of Signal. Doordeweeks ben ik bereikbaar tussen 9u en 15u op 0648225280. Dit is altijd vrijblijvend. Voor de meeste reparaties gelden onderstaande prijzen, maar er zijn natuurlijk altijd uitzonderingen te maken.  Als je meer wilt weten over specifieke reparaties, prijzen of prijsindicaties, kun je altijd bellen.
 			</p>
 		</div>
 		</section>
@@ -34,7 +34,10 @@
 				<h3>Effectpedalen</h3>
 				<p>Ik repareer ook effectpedalen. De meeste pedalen hebben simpele problemen (verouderde soldeerpunten, losse draadjes) en zijn makkelijk weer werkend te krijgen. Voor dit soort reparaties reken ik 25 euro exclusief materiaal en btw. Als er meer moet gebeuren, zal ik ook altijd even contact met je opnemen.</p>
 			</div>
-			
+			<div class="flow text-container">
+			<h3>PA-apparatuur</h3>
+				<p>De meeste PA-versterkers zijn te repareren. Het zijn echter vaak complexe apparaten met veel vermogen, waar veel in fout kan gaan. Reken er dus van te voren op dat de prijs vaak hoger uit zal komen. Als je eerst </p>
+			</div>
 		</section>
 	</div>
 </main>

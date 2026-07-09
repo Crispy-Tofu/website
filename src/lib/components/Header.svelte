@@ -55,7 +55,7 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding-block: clamp(2rem, 2vh, 3rem) clamp(2rem, 2vh, 5rem);
+		padding-block: clamp(2rem, 2vh, 4rem) clamp(2rem, 2vh, 6rem);
 	}
 
 	@media (max-width: 64rem) {

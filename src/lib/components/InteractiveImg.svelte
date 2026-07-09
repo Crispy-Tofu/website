@@ -11,7 +11,7 @@
     let source = $state(smallsrc)
     
 </script>
-    <div class='container'>
+
         <img transition:scale class={smallstate ? 'smallimg' : 'bigimg'} src={source} alt={alt} onclick={() => {
             
             if (smallstate) {
@@ -23,7 +23,7 @@
                  smallstate = true
             }
             }}  >
-    </div>
+
 
 <style lang=scss>
     @use '../../scss/abstracts/abstracts' as *;
@@ -62,7 +62,7 @@
 
     @media (width < 1200px) {
     .bigimg {
-        max-width: min(120%, 50rem);
+        max-width: min(95%, 50rem);
     }
 }
 

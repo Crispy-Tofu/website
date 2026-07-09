@@ -118,44 +118,20 @@
 		cursor: pointer;
 	}
 
-	@media screen and (max-width: 600px) {
+	@media screen and (max-width: 720px) {
 		.nav {
 			align-items: normal;
+			align-self: start;
 		}
 
 		ul {
 			z-index: 1;
 			gap: $size-2;
-			flex-direction: row;
-			justify-content: center;
-			align-content: end;
+			background-color: var(--theme-clr-background-depth);
+			border-radius: $border-radius-small;
+			outline: $outline-accent-small;
+			box-shadow: $box-shadow-primary-small;
 
-			margin-right: 1rem;
-
-			// position: absolute;
-			// right: 2rem;
-			// top: 0rem;
-			// z-index: 1;
-		}
-
-		.hamburger {
-			// padding-top: .25rem;
-			padding-left: 1rem;
-			padding-right: 0;
-		}
-
-		.close {
-			position: absolute;
-			top: 30%;
-			right: 0;
-		}
-	}
-
-	@media screen and (max-width: 520px) {
-		nav {
-			align-self: start;
-		}
-		ul {
 			text-align: left;
 			flex-direction: column;
 			justify-content: flex-start;
@@ -176,15 +152,17 @@
 			padding-right: clamp(0.1rem, 1vw, 1rem);
 			padding-top: 0.25rem;
 		}
+
 		.close {
 			position: absolute;
-			top: 10%;
+			top: 5%;
 			right: 0.5rem;
 		}
-
 		ul > * > * {
 			margin: 0;
 			padding: 0;
 		}
 	}
+
+
 </style>
