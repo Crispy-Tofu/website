@@ -25,19 +25,24 @@
 <article class="post-article">
 	<header>
 		<h1>{data.meta.title}</h1>
-		<div class="meta-row">
-			<p>Published {formatDate(data.meta.date)}</p>
-			{#if data.meta.lang}
-				<span class="lang-indicator">[{data.meta.lang.toUpperCase()}]</span>
+		<div class='meta-container'> 
+			<div class="meta-dates">
+			<div class='hover-trigger'>
+				<p>Published {formatDate(data.meta.date)}</p>
+				{#if data.meta.last_updated}
+				<p class='updated'>Last updated {formatDate(data.meta.last_updated)}</p>
+				{/if}
+				</div>
+			</div>
+
+			<div class="meta-lang">
+				{#if data.meta.lang}
+					<span class="lang-indicator">[{data.meta.lang.toUpperCase()}]</span>
+				{/if}
+			{#if data.meta.post_id && data.translations.length > 1}
+				<LanguageSwitcher postId={data.meta.post_id} {currentLang} translations={data.translations} />
 			{/if}
 		</div>
-		{#if data.meta.last_updated}
-			<p>Last updated {formatDate(data.meta.last_updated)}</p>
-		{/if}
-
-		{#if data.meta.post_id && data.translations.length > 1}
-			<LanguageSwitcher postId={data.meta.post_id} {currentLang} translations={data.translations} />
-		{/if}
 	</header>
 
 	<section class="tags">
@@ -77,6 +82,13 @@
 		text-align: center;
 	}
 
+	.meta-container {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-around;
+
+	}
+
 	.meta-row {
 		display: flex;
 		align-items: center;
@@ -85,6 +97,8 @@
 		flex-wrap: wrap;
 		margin-bottom: 0.25rem;
 	}
+
+
 
 	.lang-indicator {
 		font-family: monospace;
