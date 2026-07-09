@@ -30,9 +30,7 @@
     @use '../../scss/layout/spacing' as *;
     @use '../../scss/abstracts/fx' as *;
 
-    .container {
-        
-    }
+    
     .bigimg, .smallimg {
         display: block;
         margin: auto;
@@ -41,7 +39,6 @@
         border-radius: $border-radius-small;
         box-shadow: $box-shadow-primary-small;
         transition: all ease-in-out .25s;
-        
 
 
         cursor: pointer;
@@ -50,7 +47,7 @@
     }
 
     .smallimg {
-        max-width: min($max-width/1.333, 30rem);
+        max-width: min($max-width/1.333, 90%);
             &:hover{
             scale: 1.02;
             transition: all ease-in-out .5;
@@ -60,9 +57,15 @@
     }
 
     .bigimg {
-        max-width: 90vw;
-        width: 90vw;
-        margin-}
+        scale: 2;
+    }
+
+    @media (width < 1200px) {
+    .bigimg {
+        max-width: min(120%, 50rem);
+    }
+}
+
 
 
 </style>

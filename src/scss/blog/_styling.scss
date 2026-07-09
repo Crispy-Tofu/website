@@ -17,7 +17,7 @@ h3 {
    
     display: block;
     margin: auto;
-    max-width: $max-width;
+    max-width: min($max-width, 95%);
     margin-bottom: $spacer-extralarge;
 
 
@@ -28,7 +28,7 @@ h3 {
 .blog-img {
     display: block;
     margin: auto;
-    max-width: min($max-width/1.333, 30rem);
+    max-width: min($max-width/1.333, 90%);
     margin-block: $spacer-large;
 
     border-radius: $border-radius-medium;
