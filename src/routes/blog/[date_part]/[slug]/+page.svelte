@@ -24,7 +24,7 @@
 
 	<svelte:boundary onerror={(e) => console.error('Blog render error:', e)}>
 		<section class="prose">
-			<data.content />
+				<data.content />
 		</section>
 
 		{#snippet failed(error, reset)}
