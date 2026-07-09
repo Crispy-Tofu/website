@@ -110,17 +110,14 @@ h6 {
 p,
 li {
 	text-wrap: pretty;
-	max-width: 75ch;
 	margin-inline: auto;
 	font-family: serif;
-
+	text-align: justify;	
 	font-size: $fs-regular;
 	line-height: 1.6;
 }
 
-p {
-	text-align: justify;
-}
+
 
 li {
 	text-align: left;
@@ -145,7 +142,7 @@ section {
 	margin-inline: auto;
 	text-align: justify;
 
-	width: min($max-width, 90%);
+	width: min(75ch, 90%);
 }
 
 .inverse {
@@ -203,4 +200,12 @@ a:focus-visible {
 .close-button:focus,
 .close-button:focus-visible .close-button:focus-within {
 	outline: $outline-accent;
+}
+
+.bold {
+	font-weight: bold;
+}
+
+.subheader {
+	text-align: left;
 }
