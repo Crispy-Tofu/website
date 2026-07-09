@@ -1,31 +1,82 @@
 import { json } from '@sveltejs/kit';
 import type { Post } from '$lib/types';
 
-// Extract date part from glob path like /src/posts/2025-12-15.md
-function getDatePart(path: string): string {
-	return path.split('/').pop()?.replace('.md', '') ?? '';
+type PostWithMeta = Post & { href: string; hasTranslation: boolean };
+
+// Extract lang from path like /src/posts/en/2025-12-15.md -> 'en'
+// and date_part from path like /src/posts/en/2025-12-15.md -> '2025-12-15'
+function getLangAndDate(path: string): { lang: string; datePart: string } | null {
+	const parts = path.split('/');
+	// Expected format: /src/posts/{lang}/{date}.md
+	if (parts.length < 5) return null;
+	const lang = parts[3]; // e.g., 'en' or 'nl'
+	const fileName = parts[4]; // e.g., '2025-12-15.md'
+	if (!fileName || !fileName.endsWith('.md')) return null;
+	const datePart = fileName.slice(0, -3); // Remove .md extension
+	return { lang, datePart };
 }
 
 async function getPosts() {
-	let posts: (Post & { _datePart: string })[] = [];
+	let posts: PostWithMeta[] = [];
 
-	const paths = import.meta.glob('/src/posts/*.md', { eager: true });
+	// Glob both language directories
+	const paths = import.meta.glob('/src/posts/{en,nl}/**/*.md', { eager: true });
+
+	// First pass: collect all published posts and group by post_id
+	const postMap = new Map<string, PostWithMeta>();
 
 	for (const path in paths) {
 		const file = paths[path];
 
 		if (file && typeof file === 'object' && 'metadata' in file) {
 			const metadata = file.metadata as Post;
-			const post = { ...metadata, _datePart: getDatePart(path) } satisfies Post & {
-				_datePart: string;
+			const langAndDate = getLangAndDate(path);
+			if (!langAndDate || !metadata.published) continue;
+
+			const href = `/blog/${langAndDate.lang}/${langAndDate.datePart}/${metadata.slug}`;
+			const post: PostWithMeta = {
+				...metadata,
+				href,
+				hasTranslation: false // Will be updated in second pass
 			};
-			if (post.published) {
-				posts.push(post);
-			}
+
+			postMap.set(path, post);
 		}
 	}
 
-	// Group by post_id so translations appear adjacent
+	// Second pass: mark posts with matching post_ids as having translations
+	const postsByPostId = new Map<string, PostWithMeta[]>();
+	for (const post of postMap.values()) {
+		if (!post.post_id) continue;
+		if (!postsByPostId.has(post.post_id)) {
+			postsByPostId.set(post.post_id, []);
+		}
+		postsByPostId.get(post.post_id)!.push(post);
+	}
+
+	for (const post of postMap.values()) {
+		if (!post.post_id) {
+			// No translation group → include as-is
+			posts.push(post);
+			continue;
+		}
+
+		const translations = postsByPostId.get(post.post_id)!;
+		const hasTranslations = translations.length > 1;
+
+		if (hasTranslations) {
+			// Multiple translations exist — only keep the English version
+			post.hasTranslation = true;
+			if (post.lang === 'en') {
+				posts.push(post);
+			}
+		} else {
+			// Single translation, no group → include as-is
+			posts.push(post);
+		}
+	}
+
+	// Sort by date descending, with translations adjacent
 	posts.sort((a, b) => {
 		const dateCmp = new Date(b.date).getTime() - new Date(a.date).getTime();
 		if (dateCmp !== 0) return dateCmp;
