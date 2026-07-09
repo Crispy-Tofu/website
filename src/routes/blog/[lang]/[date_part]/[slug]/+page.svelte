@@ -53,7 +53,6 @@
 
 	<svelte:boundary onerror={(e) => console.error('Blog render error:', e)}>
 		<section class="prose">
-			<data.content />
 			<svelte:component this={Content} />
 		</section>
 

@@ -1,4 +1,3 @@
-
 <svelte:head><title>Sol Electronics - Workshops</title></svelte:head>
 <script lang="ts">
 	const { title } = $props();
@@ -15,8 +14,8 @@
     </div>
   </section>
   <section>
-	<h3>Praktische informatie</h3>
-	<div class="flow text-container">
+	  <h3>Praktische informatie</h3>
+	  <div class="flow text-container">
     	<h4 class='subheader'>Data</h4>	
 			<p>
 				De workshop begint op 13 oktober en vindt zes weken lang elke dinsdagochtend plaats. 
@@ -26,23 +25,19 @@
 				De workshop vindt plaats in bij <a href="https://buurtwerkplaatsen.nl/">de Buurwerkplaatsen</a>.
 				Het adres is Cliffordstraat 36.
 			</p>
-		
-	
-		<h4 class='subheader'>Wat we gaan doen/leren</h4>
+			
+		  <h4 class='subheader'>Wat we gaan doen/leren</h4>
 			<ul class="list">
 				<li>Solderen</li>
 				<li>Een eerste introductie in de elektronica</li>
 				<li>Leren problemen oplossen in apparaten</li>
 			</ul>
-
-
 	</section>
 
 	<section>
-	<div class="flow text-container">
-		<p class='bold'>Helaas is de workshop uitverkocht. Wil je in de toekomst meedoen? Hou dan de cursuswebsite van <a href="https://bwpcursus.nl/">de Buurwerkplaatsen</a> in de gaten.</p>	
-	</div>
+	  <div class="flow text-container">
+		  <p class='bold'>Helaas is de workshop uitverkocht. Wil je in de toekomst meedoen? Hou dan de cursuswebsite van <a href="https://bwpcursus.nl/">de Buurwerkplaatsen</a> in de gaten.</p>	
+	  </div>
 	</section>
 
 </div>
-
