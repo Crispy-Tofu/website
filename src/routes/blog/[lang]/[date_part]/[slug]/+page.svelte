@@ -37,7 +37,7 @@
 
 			<div class="meta-lang">
 				{#if data.meta.lang}
-					<span class="lang-indicator">[{data.meta.lang.toUpperCase()}]</span>
+					<p class="lang-indicator">[{data.meta.lang.toUpperCase()}]</p>
 				{/if}
 			{#if data.meta.post_id && data.translations.length > 1}
 				<LanguageSwitcher postId={data.meta.post_id} {currentLang} translations={data.translations} />

@@ -19,6 +19,8 @@
 	}
 
 	let open = $state(false);
+	let currentLanguage = $state(currentLang);
+
 </script>
 
 <div class="lang-switcher">
@@ -44,20 +46,19 @@
 				d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
 			/>
 		</svg>
-		<span class="lang-label">{langLabel(currentLang)}</span>
+		<span class="lang-label">Select Language</span>
 	</button>
 
 	{#if open}
 		<nav class="lang-dropdown" role="menu">
 			{#each translations as translation}
-				<a
+			<a
 					href={translation.href}
-					class="lang-option {translation.lang === currentLang ? 'active' : ''}"
+					class="lang-option"
 					role="menuitem"
-					onclick={() => (open = false)}
+					onclick={() => (open = false, currentLanguage = currentLang)}
 				>
-					<span class="lang-tag">[{translation.lang.toUpperCase()}]</span>
-					{translation.title}
+				<span class="lang-tag">{langLabel(translation.lang)}</span>
 				</a>
 			{/each}
 		</nav>
@@ -65,14 +66,11 @@
 </div>
 
 <style>
-	.lang-switcher {
-		position: absolute;
-		top: 0.5rem;
-		right: 0;
-		z-index: 10;
-		font-family: inherit;
-	}
 
+	.lang-switcher {
+		padding: 1rem;
+		position: relative;
+	}
 	.lang-toggle {
 		display: inline-flex;
 		align-items: center;
@@ -99,12 +97,13 @@
 
 	.lang-dropdown {
 		position: absolute;
-		top: calc(100% + 0.25rem);
-		right: 0;
+		top: 25%;
+		left: 50%;
+		translate: -50%;
 		background: var(--theme-clr-background-depth, #16213e);
 		border: 1px solid var(--theme-clr-text, #ccc);
 		border-radius: 6px;
-		min-width: 200px;
+		min-width: max-content;
 		max-height: 300px;
 		overflow-y: auto;
 		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -113,7 +112,7 @@
 	.lang-option {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+
 		padding: 0.5rem 0.75rem;
 		color: inherit;
 		text-decoration: none;
@@ -131,10 +130,9 @@
 	}
 
 	.lang-tag {
-		font-family: monospace;
+		font-family: serif;
 		font-size: 0.75rem;
 		padding: 0.1rem 0.3rem;
-		background: rgba(255, 255, 255, 0.1);
 		border-radius: 3px;
 		flex-shrink: 0;
 	}
