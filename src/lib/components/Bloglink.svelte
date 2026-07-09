@@ -2,34 +2,27 @@
 	import { formatDate } from '$lib/utils';
 
 	const {
-		slug,
 		title,
 		date,
 		description,
-		lang = 'en',
-		postId,
-		_datePart
+		href = '/blog',
+		translationLangs = []
 	} = $props<{
-		slug: string;
 		title: string;
 		date: string;
 		description?: string;
-		lang?: 'en' | 'nl';
-		postId?: string;
-		_datePart?: string;
+		href?: string;
+		translationLangs: string[];
 	}>();
-
-	const effectiveDatePart = _datePart ?? date;
-	const hasTranslation = !!postId;
 </script>
 
-<div class="post" class:has-translation={hasTranslation}>
-	<a class="post__link" href="/blog/{effectiveDatePart}/{slug}">
+<div class="post">
+	<a class="post__link" {href}>
 		<div class="post__container">
 			<div class="post__header">
-				{#if lang}
-					<span class="lang-tag [{lang}]">{lang.toUpperCase()}</span>
-				{/if}
+				{#each translationLangs as lang}
+					<span class="lang-tag">[{lang.toUpperCase()}]</span>
+				{/each}
 				<h4>{title}</h4>
 			</div>
 			<p class="post__date">{formatDate(date)}</p>
@@ -97,10 +90,5 @@
 		color: var(--theme-clr-text-muted, #aaa);
 		flex-shrink: 0;
 		user-select: none;
-	}
-
-	/* Visual indicator for posts with translations */
-	.post.has-translation .post__container {
-		border-left: 3px solid var(--theme-clr-accent, #0f3460);
 	}
 </style>

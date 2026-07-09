@@ -6,7 +6,7 @@
 	interface LoaderData {
 		content: unknown;
 		meta: import('$lib/types').Post;
-		translations: (import('$lib/types').Post & { _datePart: string })[];
+		translations: (import('$lib/types').Post & { href: string })[];
 	}
 
 	let { data }: { data: LoaderData } = $props();

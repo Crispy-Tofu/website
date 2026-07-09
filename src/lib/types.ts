@@ -21,11 +21,11 @@ export type Post = {
 	categories: Categories[];
 	published: boolean;
 	downloads?: DownloadEntry[];
-	lang?: Language;
+	lang: Language;
 	post_id?: string;
-	_datePart?: string;
 };
 
-export type PostGroup = {
-	translations: (Post & { _datePart: string; _path: string })[];
+export type BlogLinkData = Post & {
+	href: string;
+	translationLangs: string[];
 };

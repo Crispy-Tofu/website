@@ -29,13 +29,11 @@
 {#each data.posts as post}
 	{#if post.published}
 		<Bloglink
-			slug={post.slug}
-			date={post.date}
 			title={post.title}
+			date={post.date}
 			description={post.description}
-			lang={post.lang}
-			postId={post.post_id}
-			_datePart={post._datePart}
+			href={post.href}
+			translationLangs={post.translationLangs}
 		></Bloglink>
 	{/if}
 {/each}

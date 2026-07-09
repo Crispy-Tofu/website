@@ -1,15 +1,21 @@
 import { error } from '@sveltejs/kit';
 import type { Post, Language } from '$lib/types';
 
-const allPosts = import.meta.glob('/src/posts/*.md', { eager: true });
+const allPosts = import.meta.glob('/src/posts/{en,nl}/**/*.md', { eager: true });
 
-// Helper to extract date part from path like /src/posts/2025-12-15.md
-function getDatePart(path: string): string {
-	return path.split('/').pop()?.replace('.md', '') ?? '';
+// Extract language and date part from path like /src/posts/en/2025-12-15.md
+function getLangAndDate(path: string): { lang: string; datePart: string } | null {
+	const parts = path.split('/');
+	// Expected format: /src/posts/{lang}/{date}.md
+	if (parts.length < 5) return null;
+	const lang = parts[3]; // e.g., 'en' or 'nl'
+	const fileName = parts[4]; // e.g., '2025-12-15.md'
+	if (!fileName || !fileName.endsWith('.md')) return null;
+	return { lang, datePart: fileName.slice(0, -3) };
 }
 
 // Group all posts by post_id for translation lookup
-function groupByPostId(posts: (Post & { _datePart: string })[]): Map<string, typeof posts> {
+function groupByPostId(posts: Post[]): Map<string, typeof posts> {
 	const groups = new Map<string, typeof posts>();
 	for (const post of posts) {
 		if (!post.post_id) continue;
@@ -21,11 +27,15 @@ function groupByPostId(posts: (Post & { _datePart: string })[]): Map<string, typ
 	return groups;
 }
 
-export async function load({ params }: { params: { date_part: string; slug: string } }) {
-	const datePart = params.date_part;
+export async function load({
+	params
+}: {
+	params: { lang: string; date_part: string; slug: string };
+}) {
+	const { lang, date_part: datePart } = params;
 
 	try {
-		const postPath = `/src/posts/${datePart}.md`;
+		const postPath = `/src/posts/${lang}/${datePart}.md`;
 		const post = allPosts[postPath] as Record<string, unknown> | undefined;
 
 		if (!post) {
@@ -44,25 +54,24 @@ export async function load({ params }: { params: { date_part: string; slug: stri
 		}
 
 		// Build translations map from all posts
-		const allPostEntries = Object.entries(allPosts).map(([path, file]) => ({
-			path,
-			file: file as Record<string, unknown>
-		}));
-
-		const publishedPosts: (Post & { _datePart: string })[] = [];
-		for (const { path, file } of allPostEntries) {
+		const publishedPosts: Post[] = [];
+		for (const path in allPosts) {
+			const file = allPosts[path];
 			if (file && typeof file === 'object' && 'metadata' in file) {
 				const m = file.metadata as Post;
 				if (m.published) {
-					publishedPosts.push({ ...m, _datePart: getDatePart(path) });
+					publishedPosts.push(m);
 				}
 			}
 		}
 
-		let translations: typeof publishedPosts = [];
+		let translations: (Post & { href: string })[] = [];
 		if (meta.post_id) {
 			const groups = groupByPostId(publishedPosts);
-			translations = groups.get(meta.post_id) ?? [];
+			translations = (groups.get(meta.post_id) ?? []).map((t) => ({
+				...t,
+				href: `/blog/${t.lang}/${t.date}/${t.slug}` // Construct URL from lang + date + slug
+			}));
 			// Sort: default lang first, then others by language code
 			const defaultLang = 'en' as Language;
 			translations.sort((a, b) => {

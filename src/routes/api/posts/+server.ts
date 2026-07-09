@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { Post } from '$lib/types';
 
-type PostWithMeta = Post & { href: string; hasTranslation: boolean };
+type PostWithMeta = Post & { href: string; translationLangs: string[] };
 
 // Extract lang from path like /src/posts/en/2025-12-15.md -> 'en'
 // and date_part from path like /src/posts/en/2025-12-15.md -> '2025-12-15'
@@ -37,14 +37,14 @@ async function getPosts() {
 			const post: PostWithMeta = {
 				...metadata,
 				href,
-				hasTranslation: false // Will be updated in second pass
+				translationLangs: [] // Will be updated in second pass
 			};
 
 			postMap.set(path, post);
 		}
 	}
 
-	// Second pass: mark posts with matching post_ids as having translations
+	// Second pass: group by post_id and build translation language lists
 	const postsByPostId = new Map<string, PostWithMeta[]>();
 	for (const post of postMap.values()) {
 		if (!post.post_id) continue;
@@ -56,22 +56,26 @@ async function getPosts() {
 
 	for (const post of postMap.values()) {
 		if (!post.post_id) {
-			// No translation group → include as-is
+			// No translation group → single language
+			post.translationLangs = [post.lang];
 			posts.push(post);
 			continue;
 		}
 
 		const translations = postsByPostId.get(post.post_id)!;
 		const hasTranslations = translations.length > 1;
+		const langs = translations.map((t) => t.lang);
 
 		if (hasTranslations) {
-			// Multiple translations exist — only keep the English version
-			post.hasTranslation = true;
+			// Multiple translations exist — only keep the English version in listing,
+			// but attach all language codes to show badges like [en] [nl]
+			post.translationLangs = langs;
 			if (post.lang === 'en') {
 				posts.push(post);
 			}
 		} else {
 			// Single translation, no group → include as-is
+			post.translationLangs = langs;
 			posts.push(post);
 		}
 	}
