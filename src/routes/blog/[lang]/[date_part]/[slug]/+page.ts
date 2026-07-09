@@ -3,17 +3,6 @@ import type { Post, Language } from '$lib/types';
 
 const allPosts = import.meta.glob('/src/posts/{en,nl}/**/*.md', { eager: true });
 
-// Extract language and date part from path like /src/posts/en/2025-12-15.md
-function getLangAndDate(path: string): { lang: string; datePart: string } | null {
-	const parts = path.split('/');
-	// Expected format: /src/posts/{lang}/{date}.md
-	if (parts.length < 5) return null;
-	const lang = parts[3]; // e.g., 'en' or 'nl'
-	const fileName = parts[4]; // e.g., '2025-12-15.md'
-	if (!fileName || !fileName.endsWith('.md')) return null;
-	return { lang, datePart: fileName.slice(0, -3) };
-}
-
 // Group all posts by post_id for translation lookup
 function groupByPostId(posts: Post[]): Map<string, typeof posts> {
 	const groups = new Map<string, typeof posts>();
