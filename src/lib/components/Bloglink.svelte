@@ -34,9 +34,9 @@
 </div>
 
 <style lang="scss">
-	@use './../../scss/abstracts/abstracts' as *;
-	@use './../../scss/layout/spacing' as *;
-	@use './../../scss/abstracts/fx' as *;
+	@use '../../scss/abstracts/abstracts' as *;
+	@use '../../scss/layout/spacing' as *;
+	@use '../../scss/abstracts/fx' as *;
 
 	.post {
 		max-width: $max-width;

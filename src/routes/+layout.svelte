@@ -11,5 +11,5 @@
 <Footer />
 
 <style lang="scss">
-	@use '/src/scss/global.scss' as *;
+	@use '../scss/global' as *;
 </style>
