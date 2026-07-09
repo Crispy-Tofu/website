@@ -1,5 +1,7 @@
 export type Categories = 'sveltekit' | 'svelte';
 
+export type Language = 'en' | 'nl';
+
 export type DownloadEntry = {
 	label: string;
 	path: string;
@@ -15,7 +17,15 @@ export type Post = {
 	slug: string;
 	description: string;
 	date: string;
+	last_updated?: string;
 	categories: Categories[];
 	published: boolean;
 	downloads?: DownloadEntry[];
+	lang: Language;
+	post_id?: string;
+};
+
+export type BlogLinkData = Post & {
+	href: string;
+	translationLangs: string[];
 };
