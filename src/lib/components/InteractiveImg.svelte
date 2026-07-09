@@ -6,35 +6,34 @@
  
     let largesrc = large;
     let smallsrc = small;
-    console.log(small, large)
 
-    
+    let smallstate = $state(true)
+    let source = $state(smallsrc)
     
 </script>
-
-    <img  class="interactive-img small-img" src={smallsrc} alt={alt} onclick={(evt) => {
-            let {target} = evt;
-            if (smallimg && target instanceof HTMLElement) {
+    <div class='container'>
+        <img transition:scale class={smallstate ? 'smallimg' : 'bigimg'} src={source} alt={alt} onclick={() => {
             
-            target.src = largesrc
-            target?.classList.add('big-img')
-            target?.classList.remove('small-img')    
-            smallimg = false; 
-        }
-        else {
-            target.src = smallsrc
-            target?.classList.remove('big-img')
-            target?.classList.add('small-img') 
-            smallimg = true; 
-        }
-        }}  >
-
+            if (smallstate) {
+                source = largesrc
+                smallstate = false
+            }
+            else {
+                 source = smallsrc
+                 smallstate = true
+            }
+            }}  >
+    </div>
 
 <style lang=scss>
     @use '../../scss/abstracts/abstracts' as *;
     @use '../../scss/layout/spacing' as *;
     @use '../../scss/abstracts/fx' as *;
-    .interactive-img {
+
+    .container {
+        
+    }
+    .bigimg, .smallimg {
         display: block;
         margin: auto;
         
@@ -50,14 +49,7 @@
 
     }
 
-    .trigger {
-        padding: 0 !important;
-        margin: 0 !important;
-        outline: none !important;
-        scale: 1!important;
-
-    }
-    .small-img {
+    .smallimg {
         max-width: min($max-width/1.333, 30rem);
             &:hover{
             scale: 1.02;
@@ -66,13 +58,12 @@
             outline: $outline-accent-small;
         }
     }
-    .big-img{
-        width: 120%;
-    }
 
-    .hidden {
-        scale: 0;
-    }
+    .bigimg {
+        max-width: 90vw;
+        width: 90vw;
+        margin-}
+
 
 </style>
 

@@ -23,6 +23,19 @@
 			</p>
 		</div>
 		</section>
+
+		<section>
+			<h2>Prijzen</h2>
+			<div class="flow text-container">
+			<h3>Gitaar- en basversterkers</h3>
+				<p>Je kunt voor alle buizenversterkers en andere versterkers bij me terecht. Ik hanteer een beginprijs van 55 euro exclusief materiaal en btw. Hierbij zit een service inbegrepen (potmeters uitspuiten, vastdraaien bouten van de speaker, meten van de bias van de buizen, etcetera). Mocht de versterker veel werk nodig hebben of meerdere complexe problemen hebben, dan kost dat vaak meer tijd en geld. In dat geval neem ik altijd even contact met je op.</p>
+			</div>
+			<div class="flow text-container">
+				<h3>Effectpedalen</h3>
+				<p>Ik repareer ook effectpedalen. De meeste pedalen hebben simpele problemen (verouderde soldeerpunten, losse draadjes) en zijn makkelijk weer werkend te krijgen. Voor dit soort reparaties reken ik 25 euro exclusief materiaal en btw. Als er meer moet gebeuren, zal ik ook altijd even contact met je opnemen.</p>
+			</div>
+			
+		</section>
 	</div>
 </main>
 
