@@ -46,6 +46,26 @@
 			<NavButton link="/contact" text="Contact" />
 			<NavButton link="/workshops" text="Workshops" />
 			<NavButton link="/downloads" text="Downloads" />
+			<a href="/feed.xml" title="Atom feed" aria-label="RSS feed">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="currentColor"
+					><circle cx="5" cy="19" r="2.5" /><path
+						d="M13 19 A8 8 0 0 1 5 11"
+						stroke="currentColor"
+						stroke-width="2"
+						fill="none"
+					/><path
+						d="M19 19 A14 14 0 0 1 5 5"
+						stroke="currentColor"
+						stroke-width="2"
+						fill="none"
+					/></svg
+				>
+			</a>
 			<div
 				role="button"
 				class="close {menuOpen ? '' : 'hidden'}"
@@ -163,6 +183,4 @@
 			padding: 0;
 		}
 	}
-
-
 </style>
