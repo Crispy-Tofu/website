@@ -34,8 +34,10 @@
 			stroke-linecap="round"
 			stroke-linejoin="round"
 			class="hamburger-svg"
-			><line x1="3" y1="12" x2="21" y2="12"></line>
-			<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg
+		>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+			<line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg
 		>
 	</div>
 
@@ -47,24 +49,7 @@
 			<NavButton link="/workshops" text="Workshops" />
 			<NavButton link="/downloads" text="Downloads" />
 			<a href="/feed.xml" title="Atom feed" aria-label="RSS feed">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					viewBox="0 0 24 24"
-					fill="currentColor"
-					><circle cx="5" cy="19" r="2.5" /><path
-						d="M13 19 A8 8 0 0 1 5 11"
-						stroke="currentColor"
-						stroke-width="2"
-						fill="none"
-					/><path
-						d="M19 19 A14 14 0 0 1 5 5"
-						stroke="currentColor"
-						stroke-width="2"
-						fill="none"
-					/></svg
-				>
+        <img src="rss-svgrepo-com.svg" width="18" height="18" />
 			</a>
 			<div
 				role="button"
@@ -76,22 +61,20 @@
 						closeMenu;
 					}
 				}}
-				tabindex="0"
-			>
+				tabindex="0">
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="24"
 					height="24"
 					viewBox="0 0 24 24"
-					class="close-svg"
-					><path
-						fill="none"
-						stroke="currentColor"
-						stroke-linecap="round"
-						stroke-width="2"
-						d="M6 18L18 6m0 12L6 6"
-					></path></svg
-				>
+					class="close-svg">
+          <path
+					 	fill="none"
+					 	stroke="currentColor"
+					 	stroke-linecap="round"
+					 	stroke-width="2"
+					 	d="M6 18L18 6m0 12L6 6"></path>
+        </svg>
 			</div>
 		</ul>
 	{/if}
