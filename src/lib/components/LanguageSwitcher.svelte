@@ -104,7 +104,6 @@
 		translate: -50%;
 		background: var(--theme-clr-background-depth, #16213e);
 		border: 1px solid var(--theme-clr-text, #ccc);
-		box-shadow: $box-shadow-;
 		border-top: none;
 		border-radius: 6px;
 		min-width: max-content;
