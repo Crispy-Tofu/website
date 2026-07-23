@@ -8,8 +8,6 @@
 </li>
 
 <style lang="scss">
-	// @use './../../styles/global' as *;
-
 	.nav-button {
 		border: none;
 

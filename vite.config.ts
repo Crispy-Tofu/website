@@ -13,15 +13,15 @@ else {
 
 export default defineConfig({
     plugins: [
-		    sveltekit(),
-		    paraglideVitePlugin({
-		 	      project: './project.inlang',
-			      outdir: './src/lib/paraglide'
-		    })
-	  ],
-	  server: {
-		    port: 3001,
-		    host: "0.0.0.0",
-		    allowedHosts: allowed_hosts
-	  }
+	sveltekit(),
+	paraglideVitePlugin({
+	    project: './project.inlang',
+	    outdir: './src/lib/paraglide'
+	})
+    ],
+    server: {
+	port: 3001,
+	host: "0.0.0.0",
+	allowedHosts: allowed_hosts
+    }
 });

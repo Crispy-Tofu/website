@@ -11,9 +11,8 @@
 
 	let { data }: { data: LoaderData } = $props();
 
-	const currentLang = data.meta.lang ?? 'en';
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const Content = data.content as any;
+	// Force remount by creating a unique key whenever lang changes
+	let contentKey = $derived(data.meta.lang + '-' + data.meta.date);
 </script>
 
 <svelte:head>
@@ -25,13 +24,13 @@
 <article class="post-article">
 	<header>
 		<h1>{data.meta.title}</h1>
-		<div class='meta-container'> 
+		<div class="meta-container">
 			<div class="meta-dates">
-			<div class='hover-trigger'>
-				<p>Published {formatDate(data.meta.date)}</p>
-				{#if data.meta.last_updated}
-				<p class='updated'>Last updated {formatDate(data.meta.last_updated)}</p>
-				{/if}
+				<div class="hover-trigger">
+					<p>Published {formatDate(data.meta.date)}</p>
+					{#if data.meta.last_updated}
+						<p class="updated">Last updated {formatDate(data.meta.last_updated)}</p>
+					{/if}
 				</div>
 			</div>
 
@@ -39,9 +38,14 @@
 				{#if data.meta.lang}
 					<p class="lang-indicator">[{data.meta.lang.toUpperCase()}]</p>
 				{/if}
-			{#if data.meta.post_id && data.translations.length > 1}
-				<LanguageSwitcher postId={data.meta.post_id} {currentLang} translations={data.translations} />
-			{/if}
+				{#if data.meta.post_id && data.translations.length > 1}
+					<LanguageSwitcher
+						postId={data.meta.post_id}
+						currentLang={data.meta.lang ?? 'en'}
+						translations={data.translations}
+					/>
+				{/if}
+			</div>
 		</div>
 	</header>
 
@@ -53,10 +57,10 @@
 
 	<svelte:boundary onerror={(e) => console.error('Blog render error:', e)}>
 		<section class="prose">
-			<svelte:component this={Content} />
+			{#key contentKey}
+				<svelte:component this={data.content as any} />
+			{/key}
 		</section>
-
-
 
 		{#snippet failed(error, reset)}
 			<div class="render-error">
@@ -85,7 +89,6 @@
 		display: flex;
 		flex-direction: row;
 		justify-content: space-around;
-
 	}
 
 	.meta-row {
@@ -96,8 +99,6 @@
 		flex-wrap: wrap;
 		margin-bottom: 0.25rem;
 	}
-
-
 
 	.lang-indicator {
 		font-family: monospace;
