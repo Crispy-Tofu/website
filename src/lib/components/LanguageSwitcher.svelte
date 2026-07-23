@@ -65,7 +65,9 @@
 	{/if}
 </div>
 
-<style>
+<style lang='scss'>
+
+	@use './../../scss/abstracts/fx' as *;
 
 	.lang-switcher {
 		padding: 1rem;
@@ -97,11 +99,13 @@
 
 	.lang-dropdown {
 		position: absolute;
-		top: 25%;
+		top: 75;
 		left: 50%;
 		translate: -50%;
 		background: var(--theme-clr-background-depth, #16213e);
 		border: 1px solid var(--theme-clr-text, #ccc);
+		box-shadow: $box-shadow-;
+		border-top: none;
 		border-radius: 6px;
 		min-width: max-content;
 		max-height: 300px;
