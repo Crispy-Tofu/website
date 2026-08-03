@@ -25,6 +25,25 @@ export type Post = {
 	post_id?: string;
 };
 
+export type StandaloneDownloadMeta = {
+	title: string;
+	data?: string;
+	categories: string[];
+	published: boolean;
+	lang: Language;
+	path: string;
+};
+
+// Unified download item that can represent either a post-based or standalone entry
+export type DownloadItem =
+	| (DownloadEntry & { postLang?: string; hasTranslation?: boolean })
+	| (StandaloneDownloadMeta & { content?: unknown });
+
+export type GroupedDownload = {
+	label: string;
+	downloads: DownloadItem[];
+};
+
 export type BlogLinkData = Post & {
 	href: string;
 	translationLangs: string[];

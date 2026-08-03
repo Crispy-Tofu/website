@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { DownloadEntry } from '$lib/types';
+	import type { DownloadItem, StandaloneDownloadMeta } from '$lib/types';
 
 	interface GroupedDownload {
 		label: string;
-		downloads: (DownloadEntry & { postLang?: string; hasTranslation?: boolean })[];
+		downloads: DownloadItem[];
 	}
 
 	let { data }: { data: { downloads: GroupedDownload[] } } = $props();
@@ -18,6 +18,28 @@
 				return lang.toUpperCase();
 		}
 	}
+
+	function isPostDownload(item: DownloadItem): boolean {
+		return 'postSlug' in item;
+	}
+
+	// Load standalone download components via synchronous glob imports (no serialization needed)
+	const standalonePaths = import.meta.glob('/src/downloads/**/*.md', { eager: true });
+	const contentMap = new Map<string, unknown>();
+
+	for (const path in standalonePaths) {
+		const file = standalonePaths[path];
+		if (file && typeof file === 'object' && 'metadata' in file && 'default' in file) {
+			const metadata = file.metadata as StandaloneDownloadMeta;
+			if (metadata.path) {
+				contentMap.set(metadata.path, file.default);
+			}
+		}
+	}
+
+	function getStandaloneContent(path: string): unknown | undefined {
+		return contentMap.get(path);
+	}
 </script>
 
 <main>
@@ -27,22 +49,32 @@
 			<ul>
 				{#each group.downloads as download}
 					<li class="download-item">
-						<a href={download.path}>{download.label}</a>
-						{#if download.description}
-							<p class="description">{download.description}</p>
-						{/if}
-						{#if download.postDate && download.postSlug && download.postTitle}
-							<span class="blog-link">
-								from <a href="/blog/{download.postLang}/{download.postDate}/{download.postSlug}"
-									>{download.postTitle}</a
-								>
-								{#if download.postLang}
-									<span class="lang-badge">[{langLabel(download.postLang)}]</span>
-								{/if}
-								{#if download.hasTranslation}
-									<span class="translation-hint">(translations available)</span>
-								{/if}
-							</span>
+						{#if isPostDownload(download)}
+							{@const p = download as any}
+							<a href={p.path}>{p.label}</a>
+							{#if p.description}
+								<p class="description">{p.description}</p>
+							{/if}
+							{#if p.postDate && p.postSlug && p.postTitle}
+								<span class="blog-link">
+									from <a href="/blog/{p.postLang}/{p.postDate}/{p.postSlug}">{p.postTitle}</a>
+									{#if p.postLang}
+										<span class="lang-badge">[{langLabel(p.postLang)}]</span>
+									{/if}
+									{#if p.hasTranslation}
+										<span class="translation-hint">(translations available)</span>
+									{/if}
+								</span>
+							{/if}
+						{:else}
+							{@const s = download as any}
+							<a href={s.path}>{s.title}</a>
+							{#if s.data}
+								<p class="description">{s.data}</p>
+							{/if}
+							{#if getStandaloneContent(s.path)}
+								<svelte:component this={getStandaloneContent(s.path) as any} />
+							{/if}
 						{/if}
 					</li>
 				{/each}

@@ -1,18 +1,17 @@
 import { json } from '@sveltejs/kit';
-import type { DownloadEntry, Post, Language } from '$lib/types';
+import type { DownloadEntry, Post, Language, StandaloneDownloadMeta, GroupedDownload } from '$lib/types';
 
-interface GroupedDownload {
-	label: string;
-	downloads: (DownloadEntry & { postLang?: string; hasTranslation?: boolean })[];
+interface PostDownloadItem extends DownloadEntry {
+	postLang?: string;
+	hasTranslation?: boolean;
 }
 
 async function getDownloads(): Promise<GroupedDownload[]> {
 	const paths = import.meta.glob('/src/posts/{en,nl}/**/*.md', { eager: true });
 
 	// Collect all downloads across posts and build post lookup
-	const entries: (DownloadEntry & { postLang?: string; hasTranslation?: boolean })[] = [];
+	const entries: PostDownloadItem[] = [];
 	const postMap = new Map<string, Post>();
-	let postIdCounter = 0;
 
 	for (const path in paths) {
 		const file = paths[path];
@@ -52,17 +51,40 @@ async function getDownloads(): Promise<GroupedDownload[]> {
 		}
 	}
 
-	// Group by category, preserving insertion order of first appearance
+	// --- Standalone downloads from /src/downloads/ ---
+	const standalonePaths = import.meta.glob('/src/downloads/**/*.md', { eager: true });
+	const standaloneEntries: (StandaloneDownloadMeta & { postLang?: string })[] = [];
+
+	for (const path in standalonePaths) {
+		const file = standalonePaths[path];
+		if (file && typeof file === 'object' && 'metadata' in file) {
+			const metadata = file.metadata as StandaloneDownloadMeta;
+			if (!metadata.published) continue;
+			standaloneEntries.push({ ...metadata });
+		}
+	}
+
+	// --- Group all entries by category ---
 	const seenCategories = new Map<string, boolean>();
 	const result: GroupedDownload[] = [];
 
-	for (const entry of entries) {
-		if (!seenCategories.has(entry.category)) {
-			seenCategories.set(entry.category, true);
-			result.push({ label: entry.category, downloads: [] });
+	function addToGroup(label: string, item: PostDownloadItem | (StandaloneDownloadMeta & { postLang?: string })) {
+		if (!seenCategories.has(label)) {
+			seenCategories.set(label, true);
+			result.push({ label, downloads: [] });
 		}
-		const group = result.find((g) => g.label === entry.category);
-		if (group) group.downloads.push(entry);
+		const group = result.find((g) => g.label === label);
+		if (group) group.downloads.push(item as any);
+	}
+
+	for (const entry of entries) {
+		addToGroup(entry.category, entry);
+	}
+
+	for (const entry of standaloneEntries) {
+		for (const cat of entry.categories) {
+			addToGroup(cat, entry);
+		}
 	}
 
 	return result.sort((a, b) => a.label.localeCompare(b.label));
