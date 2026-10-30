@@ -7,6 +7,17 @@
 <main>
 	<div class="wrapper">
 		<h1>{title}</h1>
+
+		<section class="flow">
+			<div class='text-container'>
+				<h2>Adres</h2>
+				<p class='text-center adres'>Van Ostadestraat 49E</p>
+				<p class='text-center adres'>1072SN Amsterdam</p>
+			<div>
+		</section>
+
+		<hr>
+
 		<section class="flow">
 			<div class="text-container">
 			<h2 class="">Heb je een vraag?</h2>
@@ -28,7 +39,7 @@
 			</div>
 			<div class="flow text-container">
 			<h3>PA-apparatuur</h3>
-				<p>De meeste PA-versterkers zijn te repareren. Het zijn echter vaak complexe apparaten met veel vermogen, waar veel in fout kan gaan. Reken er dus van te voren op dat de prijs vaak hoger uit zal komen. Als je eerst </p>
+				<p>De meeste PA-versterkers zijn te repareren. Het zijn echter vaak complexe apparaten met veel vermogen, waar veel in fout kan gaan. Reken er dus van te voren op dat de prijs vaak hoger uit zal komen. Als je eerst een indicatie van de prijs wilt, kan dat altijd.</p>
 			</div>
 		</section>
 	</div>
@@ -58,133 +69,17 @@
 	}
 	}
 
-	.ohnohoney {
-		opacity: 0;
-		position: absolute;
-		top: 0;
-		left: 0;
-		height: 0;
-		width: 0;
-		z-index: -1;
-  }
-
-  .form-wrapper {
-	width: min(90%, $max-width);
-	margin: auto;
-  }
-  .contact-form {
-	width: 100%;
-	display: grid;
-
-  }
-
   hr {
     color: inherit;
     align: center;
     size: 2px;
     width: 50%;
   }
-  .question-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.5rem;
+
+  .adres {
+	font-size: $fs-large;
+	line-height: .8;
   }
 
-  label {
-    color: inherit;
-    text-transform: uppercase;
-  }
-
-  .form-description {
-	padding-bottom: clamp(.5rem, 3vh, 1rem);
-  }
-
-  input,
-  textarea {
-    border: none;
-    padding: 0.5rem;
-    border-radius: 0.25rem;
-    box-shadow: $box-shadow-light;
-
-    margin-top: 0.25rem;
-	background-color: inherit;
-	color: inherit;
-	outline: 1px solid var(--theme-clr-text);
-
-    &:focus-visible,
-    &:focus-within,
-    &:active {
-      outline: $outline-accent-small;
-	  box-shadow: $box-shadow-primary-small;
-    }
-	&:user-invalid {
-		box-shadow: $box-shadow-error-small;
-	}
-  }
-
-  input {
-	width: min(25rem, 90%);
-  }
-
-  textarea {
-    width: min(30rem, 90%);
-    min-height: 4rem;
-    max-height: 10rem;
-    border: none;
-	resize: vertical;
-	
-  }
-
-  textarea {
-	min-width: calc($size-10 * 1.5);
-  }
-
-  .submit-btn {
-      padding-inline: 1.5rem;
-      padding-block: 0.75rem;
-	  margin-top: 2rem;
-      text-transform: uppercase;
-      font-weight: bold;
-      font-size: 1.25rem;
-      letter-spacing: 0.2ch;
-	  background-color: var(--theme-colour-background);
-	  color: var(--theme-colour-text);
-
-	  grid-column: 1 / -1;
-	  justify-self: center;
-
-	&:hover,
-	&:focus-visible {
-      box-shadow: $box-shadow-primary-medium;
-      background-color: var(--background-see-through);
-      outline: $outline-accent-small;
-	  color: currentColor;
-    }}
-
-	.message {
-		padding: $size-1 $size-4;
-		display: block;
-		max-width: max-content;
-		text-align: center;
-		margin: auto;
-		margin-top: 2rem;
-		box-shadow: $box-shadow-primary-medium;
-		border-radius: $border-radius-medium;
-		
-	}
-
-	.error, .success {
-		animation: shake .3s forwards;
-		animation-iteration-count: 2;
-	}
-
-	.error {
-		box-shadow: $box-shadow-error-medium;
-	}
-
-	.success {
-		outline: $outline-accent;
-	}
 
 </style>
