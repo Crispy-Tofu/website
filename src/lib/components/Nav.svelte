@@ -48,7 +48,7 @@
 			<NavButton link="/contact" text="Contact" />
 			<NavButton link="/workshops" text="Workshops" />
 			<NavButton link="/downloads" text="Downloads" />
-			<a href="/feed.xml" title="Atom feed" aria-label="RSS feed">
+			<!-- <a href="/feed.xml" title="Atom feed" aria-label="RSS feed">
         <img src="rss-svgrepo-com.svg" width="18" height="18" />
 			</a>
 			<div
@@ -74,8 +74,8 @@
 					 	stroke-linecap="round"
 					 	stroke-width="2"
 					 	d="M6 18L18 6m0 12L6 6"></path>
-        </svg>
-			</div>
+        </svg> -->
+			<!-- </div> -->
 		</ul>
 	{/if}
 </nav>
