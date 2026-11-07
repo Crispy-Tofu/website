@@ -76,7 +76,7 @@
 
 <style>
 	article {
-		width: min(60rem, 90%);
+		width: min(55rem, 90%);
 		margin-inline: auto;
 	}
 
