@@ -9,7 +9,7 @@
     <h2>Elektronica- en reparatieworkshop</h2>
     <div class="flow text-container">
       <p>
-		Vanaf 13 oktober geef ik weer een workshop bij de Buurwerkplaatsen. De workshop begint met drie lessen waarin we de basis van elektronica bespreken. Elke les eindigt met een klein project. Ook krijg je onderdelen mee naar huis zodat je thuis verder kunt experimenteren. De laatste drie lessen gaan we (huishoudelijke) apparaten repareren. Je kunt je eigen apparaten meenemen, die van je vrienden en familie, maar er ligt ook wat voor je klaar zodat je altijd aan de slag kunt. Hopelijk heb je  aan het eind van de workshopreeks het zelfvertrouwen en de kennis om te blijven repareren, verder te leren en zelfs af en toe bij een Repair Cafe aan de slag te gaan.
+		Vanaf 2 februari geef ik weer een workshop bij de Buurwerkplaatsen. De workshop begint met drie lessen waarin we de basis van elektronica bespreken. Elke les eindigt met een klein project. Ook krijg je onderdelen mee naar huis zodat je thuis verder kunt experimenteren. De laatste drie lessen gaan we (huishoudelijke) apparaten repareren. Je kunt je eigen apparaten meenemen, die van je vrienden en familie, maar er ligt ook wat voor je klaar zodat je altijd aan de slag kunt. Hopelijk heb je  aan het eind van de workshopreeks het zelfvertrouwen en de kennis om te blijven repareren, verder te leren en zelfs af en toe bij een Repair Cafe aan de slag te gaan.
       </p>
     </div>
   </section>
@@ -18,7 +18,7 @@
 	  <div class="flow text-container">
     	<h4 class='subheader'>Data</h4>	
 			<p>
-				De workshop begint op 3 februari en vindt zes weken lang elke dinsdagochtend plaats. 
+				De workshop begint op 2 februari en vindt zes weken lang elke dinsdagochtend plaats. 
 			</p>
     	<h4 class='subheader'>Locatie</h4>
 			<p>
@@ -36,7 +36,7 @@
 
 	<section>
 	  <div class="flow text-container">
-		  <p class='bold'>Wil je meedoen? Schrijf je dan in via de cursuswebsite van <a href="https://bwpcursus.nl/">de Buurwerkplaatsen.</a> Op 17 november gaat de cursus in de verkoop</p>	
+		  <p class='bold'>Wil je meedoen? Schrijf je dan in via de cursuswebsite van <a href="https://bwpcursus.nl/">de Buurwerkplaatsen.</a> Op 17 november gaat de cursus in de verkoop.</p>	
 	  </div>
 	</section>
 
