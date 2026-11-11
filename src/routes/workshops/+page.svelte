@@ -18,7 +18,7 @@
 	  <div class="flow text-container">
     	<h4 class='subheader'>Data</h4>	
 			<p>
-				De workshop begint op 13 oktober en vindt zes weken lang elke dinsdagochtend plaats. 
+				De workshop begint op 3 februari en vindt zes weken lang elke dinsdagochtend plaats. 
 			</p>
     	<h4 class='subheader'>Locatie</h4>
 			<p>
@@ -36,7 +36,7 @@
 
 	<section>
 	  <div class="flow text-container">
-		  <p class='bold'>Helaas is de workshop uitverkocht. Wil je in de toekomst meedoen? Hou dan de cursuswebsite van <a href="https://bwpcursus.nl/">de Buurwerkplaatsen</a> in de gaten.</p>	
+		  <p class='bold'>Wil je meedoen? Schrijf je dan in via de cursuswebsite van <a href="https://bwpcursus.nl/">de Buurwerkplaatsen.</a> Op 17 november gaat de cursus in de verkoop</p>	
 	  </div>
 	</section>
 
