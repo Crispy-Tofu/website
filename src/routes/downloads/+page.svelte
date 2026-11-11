@@ -43,9 +43,14 @@
 </script>
 
 <main>
+
+<h1>Downloads</h1>
+
+<p>Here you can find downloads of all the files referenced in my different <a href="/blog">blogposts</a>. There may also be some other gems floating around.</p>
 	{#each data.downloads as group}
 		<section class="download-group">
 			<h2>{group.label}</h2>
+			<hr>
 			<ul>
 				{#each group.downloads as download}
 					<li class="download-item">
@@ -61,9 +66,8 @@
 									{#if p.postLang}
 										<span class="lang-badge">[{langLabel(p.postLang)}]</span>
 									{/if}
-									{#if p.hasTranslation}
-										<span class="translation-hint">(translations available)</span>
-									{/if}
+
+
 								</span>
 							{/if}
 						{:else}
@@ -90,30 +94,30 @@
 		margin-inline: auto;
 	}
 
-	.download-group {
-		margin-bottom: 2rem;
+	// .download-group {
+	// 	margin-bottom: 2rem;
 
-		h2 {
-			font-family: serif;
-			color: hsl(273, 60%, 50%);
-			margin-bottom: 0.75em;
-			border-bottom: 1px solid hsl(273, 60%, 80%);
-			padding-bottom: 0.25em;
-		}
-	}
+	// 	h2 {
+	// 		font-family: serif;
+	// 		color: hsl(273, 60%, 50%);
+	// 		margin-bottom: 0.75em;
+	// 		border-bottom: 1px solid hsl(273, 60%, 80%);
+	// 		padding-bottom: 0.25em;
+	// 	}
+	// }
 
 	.download-item {
-		margin-bottom: 0.5rem;
+		margin-bottom: 1rem;
 		list-style-type: disc;
 		margin-left: 1.5rem;
 
 		a {
-			color: hsl(273, 60%, 40%);
+			
 			text-decoration: none;
 
 			&:hover {
 				text-decoration: underline;
-				color: hsl(273, 60%, 50%);
+				
 			}
 		}
 
@@ -126,7 +130,7 @@
 
 	.description {
 		font-style: italic;
-		color: hsl(0, 0%, 40%);
+		color: $clr-neutral-800;
 		margin: 0.15rem 0 0 2rem;
 	}
 
@@ -134,19 +138,6 @@
 		display: block;
 		margin: 0.1rem 0 0 2rem;
 		font-size: 0.9em;
-
-		a {
-			color: hsl(273, 40%, 50%);
-			text-decoration: none;
-
-			&:hover {
-				text-decoration: underline;
-			}
-		}
-
-		a::before {
-			content: '';
-		}
 
 		a::after {
 			content: ' 🔗';
@@ -161,11 +152,5 @@
 			margin-left: 0.25rem;
 		}
 
-		.translation-hint {
-			font-style: italic;
-			font-size: 0.85em;
-			color: var(--theme-clr-accent, #0f3460);
-			margin-left: 0.5rem;
-		}
 	}
 </style>
