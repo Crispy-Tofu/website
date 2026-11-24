@@ -1,4 +1,4 @@
-When deploying the website, make sure to run: 
+When deploying the website, make sure to run:
 
 ```npm run build
 cd ..
@@ -6,9 +6,9 @@ cd ..
 
 In WSL:
 
-```ssh solelec 
+```ssh solelec
 sudo systemctl restart solelec```
 
-If it complains, you can run: sudo systemctl status solelec to get some info 
+If it complains, you can run: sudo systemctl status solelec to get some info
 
 `sudo journalctl -xeu`
