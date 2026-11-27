@@ -3,7 +3,7 @@ title: Service Manual for Teisco 71-R
 data: Complete service manual with troubleshooting guide and parts list
 categories:
   - Manuals
-published: true
+published: false
 lang: en
 path: /downloads/manuals/teisco-71r-service-manual.pdf
 ---
