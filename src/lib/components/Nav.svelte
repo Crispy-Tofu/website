@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { slide, fade } from 'svelte/transition';
 	import NavButton from '$lib/components/NavButton.svelte';
-	let menuOpen: boolean = $state(true);
+	let menuOpen: boolean = $state(false);
 	function showMenu() {
 		menuOpen = true;
 	}
@@ -42,15 +42,12 @@
 	</div>
 
 	{#if menuOpen}
-		<ul class="menu" id="menu" data-status="closed" transition:slide={{ axis: 'x', duration: 500 }}>
+		<ul class="menu" id="menu" data-status="{menuOpen ? "open" : "closed"}" transition:slide={{ axis: 'x', duration: 500 }}>
 			<NavButton link="/" text="Home" />
 			<NavButton link="/blog" text="blog" />
 			<NavButton link="/contact" text="Contact" />
 			<NavButton link="/workshops" text="Workshops" />
 			<NavButton link="/downloads" text="Downloads" />
-			<!-- <a href="/feed.xml" title="Atom feed" aria-label="RSS feed">
-        <img src="rss-svgrepo-com.svg" width="18" height="18" />
-			</a>
 			<div
 				role="button"
 				class="close {menuOpen ? '' : 'hidden'}"
@@ -68,14 +65,15 @@
 					height="24"
 					viewBox="0 0 24 24"
 					class="close-svg">
-          <path
-					 	fill="none"
-					 	stroke="currentColor"
-					 	stroke-linecap="round"
-					 	stroke-width="2"
-					 	d="M6 18L18 6m0 12L6 6"></path>
-        </svg> -->
-			<!-- </div> -->
+					<path
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-width="2"
+						d="M6 18L18 6m0 12L6 6">
+					</path>
+				</svg>
+			</div>
 		</ul>
 	{/if}
 </nav>
