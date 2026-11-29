@@ -4,48 +4,12 @@
 @use './../abstracts/fx' as *;
 
 
-.post {
-    max-width: $max-width;
-    margin: auto;
+
+.posts {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-
-
-    &__link {
-        text-decoration: none;
-    }
-    &__container {
-        width: calc($max-width / 2);
-        border-radius: $border-radius-medium;
-        outline: $outline-small;
-        margin-block: 1rem;
-        
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
-        padding: $spacer-large;
-
-        transition: scale ease-in .2s;
-        
-        box-shadow: $box-shadow-accent-small;
-
-        background-color: var(--theme-clr-background-depth);
-
-        &:hover {
-            scale: 1.05;
-            transition: scale ease-in .2s;
-        }
-
-    }
-    &__description {
-        text-decoration: none;
-    }
-
-    &__title{
-        color: $clr-neutral-900;
-    }
 
 }
 

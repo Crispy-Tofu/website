@@ -12,6 +12,7 @@
 <p>Don't know what an RSS feed is? <a href="https://en.wikipedia.org/wiki/RSS" target='blank'>Learn more here</a></p>
 </div>
 
+<div class='posts'>
 {#each data.posts as post}
 	{#if post.published}
 		<Bloglink
@@ -23,3 +24,7 @@
 		></Bloglink>
 	{/if}
 {/each}
+
+</div>
+
+

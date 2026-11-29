@@ -39,17 +39,12 @@
 	@use '../../scss/abstracts/fx' as *;
 
 	.post {
-		max-width: $max-width;
-		margin: auto;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-
+		max-width:  min(90%, $max-width/2);
 		&__link {
 			text-decoration: none;
 		}
 		&__container {
-			width: calc($max-width / 2);
+			
 			border-radius: $border-radius-medium;
 			outline: $outline-small;
 			margin-block: 1rem;
@@ -61,9 +56,7 @@
 			padding: $spacer-large;
 
 			transition: scale ease-in 0.2s;
-
 			box-shadow: $box-shadow-accent-small;
-
 			background-color: var(--theme-clr-background-depth);
 
 			&:hover {
