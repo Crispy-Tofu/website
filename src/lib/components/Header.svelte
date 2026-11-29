@@ -42,6 +42,7 @@
 		background-color: transparent;
 		max-height: 4rem;
 		width: clamp(7rem, 5vw, 10rem);
+		font-family: serif;
 	}
 
 
