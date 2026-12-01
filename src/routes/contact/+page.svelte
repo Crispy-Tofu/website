@@ -1,7 +1,14 @@
 <svelte:head><title>Sol Electronics - Contact</title></svelte:head>
 
 <script lang="ts">
+
+	import '../../scss/global.scss'
+
 	const title = 'Contact';
+
+
+
+
 </script>
 
 <main>
